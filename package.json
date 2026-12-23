@@ -1,0 +1,76 @@
+{
+  "name": "verilog-wave-button",
+  "displayName": "Verilog 一键仿真与波形",
+  "publisher": "local-hdl",
+  "version": "1.2.0",
+  "description": "选择同目录的仿真文件，运行 Icarus Verilog 并自动显示 GTKWave 波形。",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "main": "./main.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "activationEvents": [
+    "onCommand:hdlButton.run",
+    "onCommand:hdlButton.pick",
+    "onCommand:hdlButton.generate"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "hdlButton.run",
+        "title": "Verilog：运行仿真并查看波形",
+        "icon": "$(play-circle)"
+      },
+      {
+        "command": "hdlButton.pick",
+        "title": "Verilog：选择仿真文件和顶层模块",
+        "icon": "$(list-selection)"
+      },
+      {
+        "command": "hdlButton.generate",
+        "title": "Verilog：生成测试文件、查看说明并仿真",
+        "icon": "$(wand)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "hdlButton.run",
+          "when": "resourceScheme == file && resourceExtname =~ /[.](sv|v)$/i",
+          "group": "navigation@1"
+        },
+        {
+          "command": "hdlButton.pick",
+          "when": "resourceScheme == file && resourceExtname =~ /[.](sv|v)$/i",
+          "group": "navigation@2"
+        },
+        {
+          "command": "hdlButton.generate",
+          "when": "resourceScheme == file && resourceExtname =~ /[.](sv|v)$/i",
+          "group": "navigation@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "hdlButton.run",
+          "when": "resourceExtname =~ /[.](sv|v)$/i"
+        },
+        {
+          "command": "hdlButton.pick",
+          "when": "resourceExtname =~ /[.](sv|v)$/i"
+        },
+        {
+          "command": "hdlButton.generate",
+          "when": "resourceExtname =~ /[.](sv|v)$/i"
+        }
+      ]
+    }
+  }
+}
